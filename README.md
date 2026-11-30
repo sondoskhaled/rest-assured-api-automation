@@ -40,6 +40,7 @@ A Service Object Model: tests describe intent and assert, and do not build HTTP 
 ```
 ├── pom.xml
 ├── run-tests.sh                      tests, Allure report, open it
+├── run-tests.bat                     the same for Windows
 ├── .github/workflows/api-tests.yml   GitHub Actions workflow
 └── src/
     ├── main/java/com/seniorqc/api/   config, models, services, specs, utils
@@ -125,6 +126,12 @@ In Bash, you can use the script instead. It runs the tests and builds the Allure
 
 ```bash
 ./run-tests.sh
+```
+
+On Windows, use `run-tests.bat` in Command Prompt, or this in PowerShell (not yet verified on Windows):
+
+```powershell
+.\run-tests.bat
 ```
 
 ## 7. Configuration
