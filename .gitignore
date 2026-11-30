@@ -1,0 +1,28 @@
+# Build output (also holds allure-results, the HTML report, logs and surefire reports)
+target/
+
+# Allure commandline downloaded by allure-maven, and results/reports generated outside target/
+.allure/
+allure-results/
+allure-report/
+
+# Execution logs written outside target/
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS / temporary files
+.DS_Store
+*.tmp
+*.swp
+*~
+
+# Local machine-specific configuration
+.env

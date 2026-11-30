@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Book",
+  "description": "Derived from components.schemas.Book of the FakeRESTApi.Web V1 OpenAPI document",
+  "type": "object",
+  "properties": {
+    "id": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+    "title": { "type": ["string", "null"] },
+    "description": { "type": ["string", "null"] },
+    "pageCount": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
+    "excerpt": { "type": ["string", "null"] },
+    "publishDate": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

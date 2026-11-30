@@ -1,0 +1,50 @@
+name: API Tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  api-tests:
+    name: Regression suite
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run regression suite and build report
+        shell: bash
+        timeout-minutes: 10
+        env:
+          CI: "true"
+          ALLURE_NO_ANALYTICS: "true"
+        run: ./run-tests.sh 2>&1 | tee ci-console.log
+
+      - name: Upload reports and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-test-results-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            target/site/allure-maven-plugin/
+            target/allure-results/
+            target/surefire-reports/
+            target/logs/
+            ci-console.log
+          if-no-files-found: warn
+          retention-days: 14

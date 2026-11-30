@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1001,
+    "create": {
+      "title": "API Testing in Practice",
+      "description": "Book submitted by the lifecycle test",
+      "pageCount": 320,
+      "excerpt": "Original excerpt",
+      "publishDate": "2026-01-15T10:00:00Z"
+    },
+    "update": {
+      "title": "API Testing in Practice, Second Edition",
+      "description": "Updated description from the lifecycle test",
+      "pageCount": 384,
+      "excerpt": "Revised excerpt",
+      "publishDate": "2026-06-30T08:30:00Z"
+    }
+  }
+]
