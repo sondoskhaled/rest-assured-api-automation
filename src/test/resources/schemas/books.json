@@ -1,0 +1,6 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Books",
+  "type": "array",
+  "items": { "$ref": "book.json" }
+}

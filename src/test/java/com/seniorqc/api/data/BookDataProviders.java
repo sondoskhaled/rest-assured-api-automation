@@ -5,7 +5,6 @@ import org.testng.annotations.DataProvider;
 
 import java.util.Arrays;
 
-/** TestNG data providers backed by the JSON files under {@code testdata/}. */
 public final class BookDataProviders {
 
     private BookDataProviders() {

@@ -2,6 +2,9 @@ name: API Tests
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "37 9 * * *"
+      timezone: "Africa/Cairo"
 
 permissions:
   contents: read

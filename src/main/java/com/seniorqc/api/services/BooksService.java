@@ -7,11 +7,14 @@ import io.restassured.response.Response;
 
 import static io.restassured.RestAssured.given;
 
-/** All HTTP interactions with the Books resource. Methods return the raw response; tests assert on it. */
 public class BooksService {
 
     private static final String BOOKS = "/api/v1/Books";
     private static final String BOOK_BY_ID = BOOKS + "/{id}";
+
+    public Response getAll() {
+        return given().spec(Specs.request()).when().get(BOOKS);
+    }
 
     public Response getById(int id) {
         return given().spec(Specs.request()).when().get(BOOK_BY_ID, id);

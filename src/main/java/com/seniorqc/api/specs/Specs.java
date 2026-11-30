@@ -20,7 +20,6 @@ import static org.hamcrest.Matchers.emptyString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.startsWith;
 
-/** Shared request and response specifications. */
 public final class Specs {
 
     private static final Logger LOG = LoggerFactory.getLogger(Specs.class);
@@ -42,7 +41,6 @@ public final class Specs {
                 .build();
     }
 
-    /** 200 with a JSON body. */
     public static ResponseSpecification okJson() {
         return new ResponseSpecBuilder()
                 .expectStatusCode(200)
@@ -50,7 +48,6 @@ public final class Specs {
                 .build();
     }
 
-    /** 200 with no body. */
     public static ResponseSpecification okEmpty() {
         return new ResponseSpecBuilder()
                 .expectStatusCode(200)
@@ -58,7 +55,6 @@ public final class Specs {
                 .build();
     }
 
-    /** 404 with a problem details body, as observed on the live API. */
     public static ResponseSpecification notFound() {
         return new ResponseSpecBuilder()
                 .expectStatusCode(404)
@@ -68,7 +64,6 @@ public final class Specs {
                 .build();
     }
 
-    /** One line per call: method, path, status and time. Headers and bodies are never logged. */
     private static Filter executionLog() {
         return (request, response, context) -> {
             String call = request.getMethod() + " " + URI.create(request.getURI()).getPath();

@@ -8,12 +8,7 @@ import java.net.URISyntaxException;
 import java.time.Duration;
 import java.util.Properties;
 
-/**
- * Typed access to execution configuration.
- * <p>
- * Resolution order (highest first): JVM system property ({@code -DbaseUrl=...}),
- * environment variable in UPPER_SNAKE_CASE ({@code BASE_URL=...}), then {@code config.properties}.
- */
+
 public final class Config {
 
     private static final String FILE = "config.properties";
@@ -22,10 +17,7 @@ public final class Config {
     private Config() {
     }
 
-    /**
-     * The base URL appears in reports, so it must not be able to carry secrets: no user info, query or fragment.
-     * The rejected value is never included in the error.
-     */
+
     public static String baseUrl() {
         String url = get("baseUrl");
         try {
@@ -36,7 +28,6 @@ public final class Config {
                 return url;
             }
         } catch (URISyntaxException e) {
-            // Not chained: its message repeats the input.
         }
         throw new IllegalStateException(
                 "Invalid baseUrl: use an http(s) URL without credentials, query or fragment.");
@@ -65,7 +56,6 @@ public final class Config {
         return value.trim();
     }
 
-    /** connectTimeoutMs becomes CONNECT_TIMEOUT_MS. */
     private static String toEnvName(String key) {
         return key.replaceAll("([a-z])([A-Z])", "$1_$2").toUpperCase();
     }

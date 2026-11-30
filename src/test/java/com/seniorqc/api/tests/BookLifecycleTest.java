@@ -13,10 +13,6 @@ import org.testng.annotations.Test;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.testng.Assert.assertEquals;
 
-/**
- * Characterizes how the API answers a create, read, update, delete sequence for one book ID.
- * The API stores nothing, so this is not a persistence test: every read is expected to return 404.
- */
 public class BookLifecycleTest {
 
     private final BooksService books = new BooksService();
@@ -27,7 +23,7 @@ public class BookLifecycleTest {
             Sends POST, PUT and DELETE for one unused book ID and reads it back after each step.
             The API does not persist changes, so every GET is expected to return 404.
             The DELETE step verifies only the response: the book was never stored, so removal cannot be verified.""")
-    public void mutationsAreEchoedButNotPersisted(BookLifecycleData data) {
+    public void verifyBookWriteBehavior(BookLifecycleData data) {
         int id = data.id();
 
         Allure.step("Baseline GET: book " + id + " does not exist (404)", () -> {
@@ -35,7 +31,7 @@ public class BookLifecycleTest {
         });
 
         int bookId = Allure.step("POST: submit new book, response echoes it", () -> {
-            return assertEchoed(books.create(data.bookToCreate()), data.bookToCreate()).id();
+            return assertBookEchoed(books.create(data.bookToCreate()), data.bookToCreate()).id();
         });
 
         Allure.step("GET after POST: still 404, the book was not stored", () -> {
@@ -43,7 +39,7 @@ public class BookLifecycleTest {
         });
 
         Allure.step("PUT: submit update for the same ID, response echoes it", () -> {
-            assertEchoed(books.update(bookId, data.bookToUpdate()), data.bookToUpdate());
+            assertBookEchoed(books.update(bookId, data.bookToUpdate()), data.bookToUpdate());
         });
 
         Allure.step("GET after PUT: still 404, the update was not stored", () -> {
@@ -59,7 +55,7 @@ public class BookLifecycleTest {
         });
     }
 
-    private static Book assertEchoed(Response response, Book sent) {
+    private static Book assertBookEchoed(Response response, Book sent) {
         response.then()
                 .spec(Specs.okJson())
                 .body(matchesJsonSchemaInClasspath("schemas/book.json"));

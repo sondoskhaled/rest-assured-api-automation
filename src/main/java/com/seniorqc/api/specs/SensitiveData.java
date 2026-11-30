@@ -15,24 +15,17 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Keeps sensitive header and cookie values out of reports, failure messages and logs. */
 final class SensitiveData {
 
-    /** Header names whose values are never shown. Add new secret-bearing headers here. */
     static final Set<String> HEADERS = Set.of(
             "authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key", "x-auth-token");
 
     private static final String MASK = "[REDACTED]";
-    /** Group 1 is the cookie name and "=", group 2 the value. */
     private static final Pattern COOKIE_PAIR = Pattern.compile("^([^=;]*=)([^;]*)");
 
     private SensitiveData() {
     }
 
-    /**
-     * The Allure attachment filter. Header values are redacted through the log configuration; request cookies are
-     * recorded separately and can only be redacted by name, so the names are collected for each request.
-     */
     static Filter allureReport() {
         return (request, response, context) -> {
             List<String> cookieNames = request.getCookies().asList().stream().map(Cookie::getName).toList();
@@ -42,12 +35,7 @@ final class SensitiveData {
         };
     }
 
-    /**
-     * Masks sensitive response values before anything else sees the response, because REST Assured failure messages
-     * print all response headers and cookies. Names and cookie attributes stay visible for diagnosis, and blank values
-     * stay as they are so that a blank value never looks like a real one.
-     * Must be the last filter added, so that it runs closest to the server.
-     */
+
     static Filter maskResponse() {
         return (request, response, context) -> {
             Response original = context.next(request, response);
@@ -77,7 +65,6 @@ final class SensitiveData {
         return new Header(header.getName(), MASK);
     }
 
-    /** Copies every attribute of a response cookie, replacing only a non-blank value. */
     private static Cookie mask(Cookie cookie) {
         if (isBlank(cookie.getValue())) {
             return cookie;
