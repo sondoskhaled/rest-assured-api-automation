@@ -10,8 +10,6 @@ API test automation for the Books resource of FakeRESTApi, built with Java, REST
 | Books resource | `/api/v1/Books` |
 | API description | [OpenAPI document](https://fakerestapi.azurewebsites.net/swagger/v1/swagger.json) |
 
-The API is a public simulator that stores nothing, so the tests verify requests and responses, **not persistence**.
-
 ## 2. Technologies
 
 | Area | Tool | Version |
